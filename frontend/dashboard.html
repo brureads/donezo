@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donezo | Meu painel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h1>donezo.</h1>
+            <p>Less chaos, more done.</p>
+        </div>
+
+        <nav>
+            <a href="#overview">⌂ Painel</a>
+            <a href="#tasks">✓ Minhas tarefas</a>
+            <a href="#categories">▤ Categorias</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">
+            Sair da conta
+        </button>
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header id="overview" class="dashboard-header">
+            <h1 id="welcome">Olá!</h1>
+            <p>Vamos organizar seu dia?</p>
+        </header>
+
+        <div class="stats-grid">
+            <article class="stat-card">
+                <span>Total de tarefas</span>
+                <strong id="totalTasks">0</strong>
+            </article>
+
+            <article class="stat-card pending-card">
+                <span>Pendentes</span>
+                <strong id="pendingTasks">0</strong>
+            </article>
+
+            <article class="stat-card progress-card">
+                <span>Em andamento</span>
+                <strong id="progressTasks">0</strong>
+            </article>
+
+            <article class="stat-card completed-card">
+                <span>Concluídas</span>
+                <strong id="completedTasks">0</strong>
+            </article>
+        </div>
+
+        <p id="dashboardMessage" class="message" role="status"></p>
+
+        <section id="tasks" class="panel">
+
+            <div class="section-header">
+                <h2>Minhas tarefas</h2>
+                <button id="newTaskButton" type="button">
+                    + Nova tarefa
+                </button>
+            </div>
+
+            <div class="filters">
+                <select id="filterStatus" aria-label="Filtrar por status">
+                    <option value="">Todos os status</option>
+                    <option value="1">Pendente</option>
+                    <option value="2">Em andamento</option>
+                    <option value="3">Concluída</option>
+                </select>
+
+                <select id="filterPriority" aria-label="Filtrar por prioridade">
+                    <option value="">Todas as prioridades</option>
+                    <option value="1">Baixa</option>
+                    <option value="2">Média</option>
+                    <option value="3">Alta</option>
+                </select>
+
+                <select id="filterCategory" aria-label="Filtrar por categoria">
+                    <option value="">Todas as categorias</option>
+                </select>
+            </div>
+
+            <form id="taskForm" class="editor-form" hidden>
+
+                <h3 id="taskFormTitle">Nova tarefa</h3>
+
+                <label for="taskTitle">Título</label>
+                <input id="taskTitle" maxlength="150" required>
+
+                <label for="taskDescription">Descrição</label>
+                <textarea id="taskDescription" maxlength="1000"
+                    rows="3"></textarea>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label for="taskPriority">Prioridade</label>
+                        <select id="taskPriority">
+                            <option value="1">Baixa</option>
+                            <option value="2" selected>Média</option>
+                            <option value="3">Alta</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="taskStatus">Status</label>
+                        <select id="taskStatus">
+                            <option value="1">Pendente</option>
+                            <option value="2">Em andamento</option>
+                            <option value="3">Concluída</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="taskDueDate">Prazo</label>
+                        <input type="datetime-local" id="taskDueDate">
+                    </div>
+
+                    <div>
+                        <label for="taskCategory">Categoria</label>
+                        <select id="taskCategory">
+                            <option value="">Sem categoria</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Salvar tarefa</button>
+                    <button type="button" id="cancelTaskButton"
+                        class="secondary-button">
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="taskList" class="task-list"></div>
+
+        </section>
+
+        <section id="categories" class="panel">
+
+            <div class="section-header">
+                <h2>Minhas categorias</h2>
+            </div>
+
+            <form id="categoryForm">
+
+                <label for="categoryName">Nome da categoria</label>
+
+                <div class="category-form-row">
+                    <input id="categoryName"
+                        placeholder="Ex.: Faculdade"
+                        maxlength="100" required>
+
+                    <button type="submit" id="saveCategoryButton">
+                        Adicionar
+                    </button>
+
+                    <button type="button" id="cancelCategoryButton"
+                        class="secondary-button" hidden>
+                        Cancelar
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="categoryList"></div>
+
+        </section>
+
+        <footer>Donezo © 2026 — Less chaos, more done.</footer>
+
+    </main>
+
+    <script src="api.js"></script>
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

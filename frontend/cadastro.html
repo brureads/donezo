@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donezo | Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-container">
+        <header class="brand">
+            <h1>donezo.</h1>
+            <p>Less chaos, more done.</p>
+        </header>
+
+        <section class="auth-card">
+            <h2>Crie sua conta</h2>
+            <p class="subtitle">
+                Uma rotina mais organizada começa aqui.
+            </p>
+
+            <form id="registerForm">
+                <label for="name">Nome</label>
+                <input type="text" id="name" placeholder="Seu nome" minlength="2" maxlength="100" autocomplete="name"
+                    required>
+
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="Seu endereço de e-mail" maxlength="254" autocomplete="email"
+                    required>
+
+                <label for="password">Senha</label>
+                <input type="password" id="password" placeholder="Mínimo de 8 caracteres" minlength="8" maxlength="128"
+                    autocomplete="new-password" required>
+
+                <label for="confirmPassword">Confirmar senha</label>
+                <input type="password" id="confirmPassword" placeholder="Repita sua senha" autocomplete="new-password"
+                    required>
+
+                <button type="submit">Criar conta</button>
+
+                <p id="message" class="message" role="status"></p>
+            </form>
+
+            <p class="auth-link">
+                Já possui uma conta?
+                <a href="index.html">Entrar</a>
+            </p>
+        </section>
+
+        <footer>Donezo © 2026</footer>
+    </main>
+
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

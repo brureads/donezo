@@ -248,7 +248,8 @@ dotnet test
 ## Status do projeto
 
 - Backend implementado e submetido a testes manuais.
-- Frontend e integração em desenvolvimento.
+- Frontend implementado e integrado a API.
+- Testes manuais de integração realizados.
 - Testes automatizados e documentação acadêmica em desenvolvimento.
 
 ## Informações acadêmicas
@@ -260,3 +261,54 @@ Curso: Ciência da Computação
 Disciplina: Desenvolvimento de Sistemas
 
 Ano: 2026
+
+## Frontend
+
+O frontend do Donezo foi desenvolvido utilizando HTML5, CSS3 e JavaScript, com uma interface responsiva e integrada à API REST.
+
+### Funcionalidades da interface
+
+- Cadastro e login de usuários.
+- Gerenciamento da sessão com JWT.
+- Dashboard com indicadores de produtividade.
+- Cadastro, consulta, edição e exclusão de tarefas.
+- Gerenciamento de categorias.
+- Filtros por status, prioridade e categoria.
+- Identificação de tarefas atrasadas.
+- Conclusão e reabertura de tarefas.
+- Confirmação de exclusão.
+- Mensagens de sucesso e erro.
+- Logout.
+
+### Executar o frontend
+
+1. Iniciar o Docker e o banco de dados.
+2. Executar o backend conforme as instruções anteriores.
+3. Instalar a extensão Live Server no Visual Studio Code.
+4. Abrir a pasta frontend.
+5. Clicar com o botão direito no arquivo index.html.
+6. Selecionar Open with Live Server.
+
+Endereço local do frontend:
+
+http://127.0.0.1:5500/frontend/index.html
+
+Endereço da API:
+
+https://localhost:7085
+
+### Organização dos arquivos
+
+| Arquivo | Responsabilidade |
+|---|---|
+| index.html | Tela de login |
+| cadastro.html | Tela de cadastro |
+| dashboard.html | Painel principal |
+| style.css | Estilização e responsividade |
+| api.js | Comunicação com a API REST |
+| auth.js | Cadastro e autenticação |
+| dashboard.js | Gerenciamento de tarefas e categorias |
+
+### Validação
+
+O frontend foi submetido a testes manuais de funcionamento e integração com o backend, contemplando autenticação, gerenciamento de tarefas e categorias, filtros, atualização dos indicadores e tratamento de erros.
