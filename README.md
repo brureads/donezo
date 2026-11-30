@@ -1,4 +1,3 @@
-
 # Donezo
 
 Sistema de gerenciamento de tarefas desenvolvido como projeto final da disciplina de Desenvolvimento de Sistemas do Centro Universitário de Brasília (CEUB).
@@ -13,7 +12,7 @@ O Donezo tem como objetivo facilitar a organização das atividades diárias, pe
 |---|---|
 | Bruna Martins Moura | Backend e infraestrutura |
 | Mariana | Frontend e integração |
-| Damylle Oliveira | Documentação e testes |
+| Damylle Oliveira | Documentação, qualidade, testes e integração contínua |
 
 ## Tecnologias utilizadas
 
@@ -26,8 +25,12 @@ O Donezo tem como objetivo facilitar a organização das atividades diárias, pe
 - JWT
 - PBKDF2 com SHA-256
 - Scalar e OpenAPI
+- HTML5
+- CSS3
+- JavaScript
 - xUnit
 - Git e GitHub
+- GitHub Actions
 
 ## Funcionalidades
 
@@ -49,6 +52,9 @@ O backend utiliza uma arquitetura em camadas baseada nos princípios da Clean Ar
 
 ```text
 donezo/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── backend/
 │   ├── Donezo.Api/
 │   ├── Donezo.Application/
@@ -226,15 +232,84 @@ Os prazos devem ser enviados em formato ISO 8601, preferencialmente em UTC.
 
 A confirmação de exclusão das tarefas deverá ser realizada na interface do usuário.
 
-## Testes
+## Qualidade e testes automatizados
 
-O projeto possui uma estrutura dedicada aos testes automatizados utilizando xUnit.
+Para garantir a qualidade e a confiabilidade do sistema Donezo, foram implementados cinco testes unitários utilizando o framework xUnit.
 
-Para executar os testes:
+Os testes validam as regras de negócio da entidade `TaskItem`, contribuindo para a identificação de falhas e a prevenção de regressões no sistema.
+
+### Estrutura dos testes
+
+```text
+backend/
+└── Donezo.Tests/
+    └── UnitTest1.cs
+```
+
+### Cenários testados
+
+| Teste | Cenário | Resultado esperado |
+|---|---|---|
+| 01 | Tarefa com prazo vencido | Deve estar atrasada |
+| 02 | Tarefa com prazo futuro | Não deve estar atrasada |
+| 03 | Tarefa sem prazo definido | Não deve estar atrasada |
+| 04 | Tarefa concluída com prazo vencido | Não deve estar atrasada |
+| 05 | Criação de uma nova tarefa | Deve possuir status pendente |
+
+### Executar os testes
+
+Com o .NET SDK 10 instalado, execute o seguinte comando na raiz do projeto:
 
 ```powershell
-dotnet test
+dotnet test backend/Donezo.Tests
 ```
+
+Os testes também podem ser executados automaticamente pelo GitHub Actions.
+
+## Integração contínua (CI)
+
+O projeto utiliza GitHub Actions para automatizar a execução dos testes do backend, contribuindo para a manutenção da qualidade do código.
+
+O arquivo de configuração está localizado em:
+
+```text
+.github/workflows/tests.yml
+```
+
+### Etapas da pipeline
+
+1. Checkout do repositório.
+2. Configuração do ambiente .NET 10.
+3. Restauração das dependências.
+4. Execução dos testes unitários.
+5. Verificação do resultado da execução.
+
+### Benefícios da integração contínua
+
+- Automação da execução dos testes.
+- Identificação antecipada de falhas.
+- Prevenção de regressões.
+- Padronização do processo de validação.
+- Maior confiabilidade nas alterações do código.
+- Melhoria da qualidade e manutenção do software.
+
+### Resultados obtidos
+
+Os testes automatizados e a configuração da integração contínua foram incorporados à branch principal do repositório oficial por meio dos Pull Requests nº 2 e nº 3.
+
+As três execuções registradas no GitHub Actions do repositório oficial foram concluídas com sucesso.
+
+| Execução | Resultado | Duração |
+|---|---|---|
+| Integração do Pull Request nº 2 | Sucesso | 33 segundos |
+| Adição do quinto teste unitário | Sucesso | 24 segundos |
+| Integração do Pull Request nº 3 | Sucesso | 46 segundos |
+
+### Evidências e rastreabilidade
+
+- [Pull Request nº 2 - Testes unitários e integração contínua](https://github.com/brureads/donezo/pull/2)
+- [Pull Request nº 3 - Complementação dos testes unitários](https://github.com/brureads/donezo/pull/3)
+- [GitHub Actions - Execuções da pipeline](https://github.com/brureads/donezo/actions)
 
 ## Segurança
 
@@ -248,9 +323,14 @@ dotnet test
 ## Status do projeto
 
 - Backend implementado e submetido a testes manuais.
-- Frontend implementado e integrado a API.
+- Frontend implementado e integrado à API.
 - Testes manuais de integração realizados.
-- Testes automatizados e documentação acadêmica em desenvolvimento.
+- Cinco testes unitários implementados com xUnit.
+- Integração contínua configurada com GitHub Actions.
+- Pipeline de testes executada com sucesso.
+- Testes automatizados integrados à branch principal.
+- Documentação técnica atualizada.
+- Documentação acadêmica em desenvolvimento.
 
 ## Informações acadêmicas
 
