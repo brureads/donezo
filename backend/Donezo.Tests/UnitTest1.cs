@@ -1,4 +1,6 @@
-﻿using Donezo.Domain.Entities;
+﻿using System;
+using Xunit;
+using Donezo.Domain.Entities;
 using TaskStatus = Donezo.Domain.Enums.TaskStatus;
 
 namespace Donezo.Tests;
@@ -51,5 +53,13 @@ public class UnitTest1
         };
 
         Assert.False(task.IsOverdue);
+    }
+
+    [Fact]
+    public void NewTask_ShouldHavePendingStatus()
+    {
+        var task = new TaskItem();
+
+        Assert.Equal(TaskStatus.Pending, task.Status);
     }
 }
